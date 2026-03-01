@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Моя Соцсеть / Магазин</title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; background-color: #f4f4f4; }
+        .form-container { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .product-card { background: white; padding: 15px; margin-top: 20px; border-radius: 8px; border-left: 5px solid #007bff; }
+        .error { color: red; font-size: 0.9em; margin-top: 5px; }
+        .help-text { color: #666; font-size: 0.8em; }
+        button { background: #007bff; color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 4px; }
+        button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <h2>Добавить новый пост/товар</h2>
+        
+        <form method="post" novalidate>
+            {% csrf_token %}
+
+            {% for field in form %}
+                <div style="margin-bottom: 15px;">
+                    <label><strong>{{ field.label }}</strong></label><br>
+                    {{ field }}
+                    
+                    {% if field.help_text %}
+                        <div class="help-text">{{ field.help_text }}</div>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <div class="error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            <button type="submit">Опубликовать</button>
+        </form>
+    </div>
+
+    <hr>
+
+    <h2>Лента</h2>
+    {% for product in products %}
+        <div class="product-card">
+            <h3>{{ product.name }}</h3>
+            <p><strong>Цена:</strong> {{ product.price }} сом</p>
+            <p><strong>Описание:</strong> {{ product.description }}</p>
+        </div>
+    {% empty %}
+        <p>Здесь пока пусто. Напишите что-нибудь первым!</p>
+    {% endfor %}
+
+</body>
+</html>
